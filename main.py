@@ -1,3 +1,4 @@
+import os
 import cvzone
 import cv2
 from cvzone.HandTrackingModule import HandDetector
@@ -20,7 +21,11 @@ with col2:
     output_text_area = st.subheader("")
  
  
-genai.configure(api_key="AIzaSyAu7w2tMO4kIAiB-RDMh8vywmF8OqBjpQk")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    st.error("Set the GEMINI_API_KEY environment variable before running the app.")
+    st.stop()
+genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel('gemini-1.5-flash')
  
 # Initialize the webcam to capture video
